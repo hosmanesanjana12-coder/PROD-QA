@@ -1,0 +1,130 @@
+linux o.s ---------------->user managemnt 
+-------------root user as admin.....+ local users 
+??why we need users ??
+==========================================================
+admin(root)=======>more permissions/pervialges====>   # =====>ex:root@localhost#
+local users ---------->least /0 /no permissions ---->  $===>ex:rahul@localhost $
+------------------------------------------->
+to check users 
+#cat /etc/passwd------------>to print/show the users in this path /etc/passwd 
+
+cat ====>open file 
+-----------------------------------
+how to switch from locxal user to root user (su=switch user)
+sudo (super user do --------move with root privilages )
+private ip $sudo su 
+
+
+rahul@localhost$ su root
+"     "  :passwd 
+
+root@localhost#
+
+===================================
+switching from root user - local user 
+
+root@localhost # su rahul
+rahul@localhost$
+========================================
+root user user i.d =0
+system users ==id 1-999------------------------->/sbin/nologin ------.not able to access 
+local users ====i.d 1000--------------> infinty======>
+--------------------------------------------------------->
+how to see which is my presnt user ??
+
+#who---------->list of users
+#w----------->complete details of user logs 
+#whoami------------> presently logged user details  
+===============================================================
+user creation and managemnt ???
+******see list of users , edit of user section .......>
+>cat ----->display /print ====path 
+
+>vim /vi -------->configuration path/..........>vim /etc/passwd-------path to edit the
+usrers.
+----------------------------------------------
+#vim /etc/passwd ======>editing the file in etc , passwd file 
+----------------->editing via vi without command is not allowed in ;linux ----
+
+7 fields in user mgmnt 
+..>CREATE USER BY NAME "RAHUL"
+
+rahul(f1) : x(f2) : 1001(f3) :1000(f4) :(f5):(F6) /home/rahul : /bin/bash(f7)
+f1-----username 
+f2--------user password 
+f3------------users unique i.d
+f4---------------------group i.d
+f5---------------------------extra information of user (GECOS)=general electronic comprehensive operating system
+
+f6------------------------------------home direcory 
+F7----------------------------------------LOGIN SHELL
+========================================================================
+>TO CREATE USER 
+#useradd/adduser rahul --------->syntax
+
+>to set the password for new user 
+#passwd rahul
+enter p/w:
+re entr p/w:
+vim /etc/shadow--------syntax to check the assigned p/w /not
+-------------if p/w is assigend fr user ..........>
+rahul : %$@^%#&^#&#&^#*^#*^:
+
+=====#usermod -p redhat rahul 
+-------------if not----------
+rahul :!!...P/W NOT SET 
+=================================================>
+ENCRPTION tx-----? PROCESS OF CREATING PLANE TEXT CYPHER TEXT -------->EX:hello = #@$%^
+decrypion rx ----->cypher text - plane ========> #ex: #$%@^% =hello 
+----------------securtiy concern----------------
+
+to set user i.d
+#usermod (existing user is presnt ) / useradd (new user )
+ 
+#usermod -u 1005 robin
+
+-----------------------------------
+to change the home directory of user 
+#usermod -d /home/rahul robin------------------------>syntax/command + parameters 
+
+-------------------------------------
+to add extra information of user 
+#usermod -c "BANGALORE-KARNATAKA" rahul
+------------------------------------------------
+to make the account inactive(lock)
+#usermod -s /sbin/nologin rahul
+
+to make the user account active (unlock )
+#usermod -s /bin/bash rahul 
+
+to chnage only login name 
+#usermod -l newname oldname 
+
+#su rahul 
+rahul@localhost $
+
+to delete user account 
+#userdel rahul 
+--------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,109 @@
+to configure system host name and the ip address :
+--------------------------------------------------
+
+host name : machine /pc name 
+
+ex:www.google.com 
+apponix.learning hub.com / mypc.apponixlab.com
+
+>how to check the host name 
+#host name 
+
+root@localhost ~]#----------->we have logged in as root user in pc by name  localhost 
+
+#...> u are in root user account .
+
+TO SET THE HOST NAME(gui method ) :
+#nmtui ...........>n/w manager text user interface (h.n , ip )-----
+
+==========================================================
+ip address :to communicate over the network , address ...>
+internet protocol adress(ip address)
+#ip addr ..............>check the previous ip address  
+#nmcli d (n/w manager command line interface  d=display)--->to check the list of devices and its type  
+DEVICE      TYPE      STATE      CONNECTION            
+ens33       ethernet  connected  Ethernet connection 1 
+virbr0      bridge    connected  virbr0                
+lo          loopback  unmanaged  --                    
+virbr0-nic  tun       unmanaged  --     
+#vim /etc/sysconfig/network-scripts/ifcfg-eth0
+BOOTPROTO=dynamic
+ONBOOT=yes
+
+IPADDR=10.0.0.5
+NETMASK=255.0.0.0
+GATEWAY=10.0.0.1
+DNS1=8.8.8.8
+DNS2=8.8.4.4
+#systemctl restart network
+#ip a 
+or 
+#ip addr 
+ens33 ..inet =192.168.5.5
+
+---------------------------------------------------
+graphical method of assigning ip address:
+---------------------------
+#nmtui
+==================================================================
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+to work on "vi tool "
+--------------------
+vim ...>visual interface manager------->tool to edit any type of files
+--------------------------------------
+3 modes of operation
+>insert mode ----->press "i " key ===>insert 
+>write mode ----------------->type the content /remove the line /modify the line
+>exit mode==========================>press esc key + :wq!---->save & exit out of the file .
+
+------------------------------------------
+wq!---------write + quit 
+
+q!==============>only quit without saving the changes 
+
+====================================================================
+#touch newfile.txt
+#vi newfile.txt
+#cat newfile.txt
+==================================================
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=====================================================================
+RHCSA /RHCE----LINUX GLOBAL  CERTIFICATION EXAMS ....> RH-124 , RH-134 , RH199
+
+------------
+1.BREAK ROOT P/W 
+(2 ---HOST NAME , IP ADDRESS )-----U WILL CONNECTED TO EXAMINER SERVER ....> 
+25 
+===============================================================================
+
+
+
+
+

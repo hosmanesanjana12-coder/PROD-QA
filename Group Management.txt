@@ -1,0 +1,82 @@
+group managemnt 
+----------------------------------
+why groups is required ??
+if people are given with similar setr permissions ----------u can create a group 
++ push these people to group 
+=====================================================
+primary group(user whyen created ---default group ) + 
+secondary group(users are assigned for diffrnt groups other than primary ).....>15 groups 
+-------------------------------------------------------------------
+ex:rahul ----------group i.d 
+automatically genrtd when user is created -------->primary group 
+#vim /etc/group............>path to check the group (p /s)
+----------------------------------------------------
+how to create group
+#groupadd developer
+#vim /etc/group
+(secondary group)-----------15 groups 1 same user can be added **----------
+----------------------------------
+to add user to secondary group
+#usermod -G groupname username 
+
+to see o/p
+#vim /etc/group
+
+-------------------------------------
+to set the password for the group
+
+#gpasswd developer
+enter p/w :
+re entr p/w:
+
+#vim /etc/gshadow
+------------------------------------
+append (carring the inheritance of the previous group )
+
+#usermod -aG testing d3
+--------------------------------------------------------
+if u want to ad mutiple people fr the group  at once itself
+#gpasswd -M rahul,d1,sneha testing 
+(replace all the old users with new )
+
+----------------------------------------
+user deleting 
+#userdel rahul
+rahul account will be delted 
+
+-----------------------------------------------
+to remove specified user in the specified group 
+#gpasswd -d robin testing 
+robin will be removed from the testing group 
+
+------------------------------------------------------
+to delete group 
+#groupdel testing 
+----------------------------------------------------------------
+to modify the secondary group i.d --------if the user is aded to the specified group only
+#usermod -g 5163 h3
+rahul ha the secondrygroup i.d 
+
+note --->small g =====.primary groupid(default created )
+rep;lace with secondary group i.d (user should be added to group (secondary )
+
+--------------------------------------------------
+to rename the user / to change the login name 
+#usermod -l simon1(new) simon(old) ---------------->just login name gets alterd 
+--------------------------------------------------------
+
+to rename the group
+
+#groupmod  -n devops(new) developer(old)
+...........>developer group is renamed as devops 
+
+
+
+
+
+
+
+
+
+
+
