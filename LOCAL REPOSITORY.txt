@@ -1,0 +1,100 @@
+local repository creation:
+--------------------------
+repository in linux 
+----------------------
+folder which contains all the s/w packages that needs to be installed on machine 
+>>>>ec2 LINUX server of aws.amazon .com 
+----------------------------------------
+aws ---------->IAAS(INFRASTRUCTURE AS A SERVICE ----EVERYTHING IS PROVIDED BY CLOUD AS A 
+INFRASTRUCTURE, WE CLIENTS ARE USING THE SERVIVCE AS ONE S/W 
+--------------------------------------------------------
+
+LOCAL REPO ??
+SET OF S/W PACKAGES WHICH ARE CREATED LOCALLY & USED WITHOUT INTERNET ...>
+-----------------------------------------------------------
+WHY ?
+IF SYSTEM HAS TO BE UPFDATED , S/W APPLICATION HAS TO BE UPDATED/INSTALLED .........>LOACL REPO HAS TO BE
+REQUIED 
+-----------------------------------------------------------
+1.INSTALL ORACLE VM BOX ...> 
+2.storage ..> selectt the optical drive ... attach the .iso file ..........> 
+3. login to machine .....> devices.,....> choose ...>opical drives ..> rhel -server .dvd
+file tick mark ....>
+4. #df -Th -------------> attached optical drives are mounted ......... /dev/sr0 //
+5.#lsblk ------------------> listt all the  block devces ...> which are not attched but 
+added to the device locally ....>/sr0...>
+6.mkdir my-repo
+7.mount /dev/sr0 my-repo 
+8.df -Th
+/dev/sr0 -----file type =iso1990  ------size 4.6Gb  .......>/root/apponix-repo
+9.form here we have to create the local repo --------->we can extract the packages needed
+for update ....
+-----------------------------------------------------------
+create the local repo from the mounted file ...>/root/my-repo
+--------------------------------------------------------------
+#cd /etc/yum.repos.d/
+yum.repos.d#vim local.repo
+[localrepo]       ----------->filename
+name=localrepo      ----------------------->name
+gpgcheck=0     -------------------------------------->no secury check is needed evrytime 
+enabled=1
+baseurl=file:///root/my-repo/
+
+(save the file )
+
+#yum clean all
+#yum repolist all 
+repo list packages :5099 -----------------> o/p
+--------------------------------------------------------------------------
+to install httpd service from local server machine 
+----------------------------------------------------
+#yum update -y
+#yum install httpd -y
+#systemctl start httpd 
+#systemctl status httpd
+(httpd service :active state )
+------------------------------------------------------------------
+
+machine =off ------------->on 
+all the services will be present but it will be in halt state /inactive
+
+#systemctl enable httpd
+##systemctl start httpd 
+#systemctl status httpd
+(httpd service :active state )
+
+
+
+=========================
+IF U WANT TO PRACTICE REPOLIST 
+
+#umount /dev/sr0
+#mkdir 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
